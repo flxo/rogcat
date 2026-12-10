@@ -5,10 +5,10 @@
 
 # rogcat
 
-...is a `adb logcat` wrapper. The `Android Debugging Bridge` (`adb`) is the default way to interact with a Android
+...is a `adb logcat` wrapper. The `Android Debugging Bridge` (`adb`) is the default way to interact with an Android
 device during development. The `logcat` subcommand of `adb` allows access to `Androids` internal log buffers. `rogcat`
-tries to give access to those logs in a convenient way including post processing capabilities. The main feature probably
-is a painted and reformatted view. `rogcat` can read logs from
+tries to give access to those logs in a convenient way, including post-processing capabilities. The main feature
+probably is a painted and reformatted view. `rogcat` can read logs from
 
 - running `adb logcat` (default)
 - a custom command (`stdout`, `stderr`)
@@ -18,7 +18,7 @@ is a painted and reformatted view. `rogcat` can read logs from
 - A SocketCAN CAN device (Linux only)
 
 The processing steps within a `rogcat` run include parsing of the input stream and applying filters (if provided).
-`rogcat` comes with a set of implemented in and output formats:
+`rogcat` comes with a set of implemented input and output formats:
 
 - `csv:` Comma separated values
 - `raw:` Record (line) as captured
@@ -115,7 +115,7 @@ OPTIONS:
     -t, --tag <TAG>        Log tag
 
 ARGS:
-    <MESSAGE>    Log message. Pass "-" to capture from stdin'
+    <MESSAGE>    Log message. Pass "-" to capture from stdin
 ```
 
 ## Fuchsia
@@ -193,8 +193,6 @@ Example:
 ```toml
 [profile.a]
 comment = "Messages starting with A or a"
-message_case_insensitive = ["^A.*"]
-
 [profile.B]
 comment = "Messages starting with B"
 message = ["^B.*"]
@@ -287,11 +285,11 @@ OPTIONS:
         --tail <tail>                              Dump only the most recent <COUNT> lines (implies --dump)
 
 ARGS:
-    <COMMAND>    Optional command to run and capture stdout and stdderr from. Pass "-" to d capture stdin'. If
-                 omitted, rogcat will run "adb logcat -b all" and restarts this commmand if 'adb' terminates
+    <COMMAND>    Optional command to run and capture stdout and stderr from. Pass "-" to capture stdin'. If
+                 omitted, rogcat will run "adb logcat -b all" and restarts this command if 'adb' terminates
 
 SUBCOMMANDS:
-    bugreport      Capture bugreport. This is only works for Android versions < 7.
+    bugreport      Capture bugreport. This only works for Android versions < 7.
     clear          Clear logd buffers
     completions    Generates completion scripts
     devices        List available devices
