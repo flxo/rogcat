@@ -248,7 +248,7 @@ impl Sink for Logger {
             .arg("-p")
             .arg(Self::level(&self.level))
             .arg("-t")
-            .arg(format!("\"{}\"", &self.tag))
+            .arg(format!("\"{}\"", self.tag))
             .arg(&item)
             .stdout(Stdio::piped())
             .output_async()

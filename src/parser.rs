@@ -261,7 +261,7 @@ impl FormatParser for CsvParser {
             thread: String,
             raw: String,
         }
-        let reader = Cursor::new(line).chain(Cursor::new([b'\n']));
+        let reader = Cursor::new(line).chain(Cursor::new(*b"\n"));
         let mut rdr = ReaderBuilder::new().has_headers(false).from_reader(reader);
         if let Some(result) = rdr.deserialize::<CsvRecord>().next() {
             let record = result.map_err(|e| ParserError(format!("{e}")))?;
